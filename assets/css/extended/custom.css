@@ -871,3 +871,28 @@ body,
 }
 
 
+
+
+
+/* Geri dönüş butonu */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 20px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--entry);
+  color: var(--primary);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  background: rgba(128, 128, 128, 0.15);
+}
+
+
+
+

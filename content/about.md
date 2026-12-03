@@ -5,7 +5,8 @@ draft: false
 type: "about"
 ---
 
-Mekatronik mühendisliği disipliniyle mekanik tasarım, gömülü yazılım ve robotik kontrol sistemlerini bir araya getiren projeler geliştiriyorum.
+Merhaba, ben Ertuğrul Selvi.
+Marmara Üniversitesi Mekatronik Mühendisliği Öğrencisiyim. Küçüklük hayalim olan Mühendis olma yolunda ilerliyorum. Lise yıllarımda teorik bilgilerimi pratiğe dökerek pek çok proje geliştirdim. Uluslararası MEB Robot Yarışması'nda dereceler elde ettim. Şu anda aktif olarak Robotik ve Otomasyon projeleri geliştirmeye devam ediyorum. 
 
 ---
 

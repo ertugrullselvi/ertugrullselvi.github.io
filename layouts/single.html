@@ -1,6 +1,7 @@
 {{- define "main" }}
 
 <article class="post-single">
+  <a class="back-link" href="{{ printf "%s/" .Section | absLangURL }}">← Listeye dön</a>
   <header class="post-header">
     {{ partial "breadcrumbs.html" . }}
     <h1 class="post-title entry-hint-parent">
