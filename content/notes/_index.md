@@ -1,4 +1,4 @@
 ---
 title: "Teknik Notlar"
-description: "Kısa mühendislik çözümleri, G-Code optimizasyonları ve yazılım notları."
+description: "Teorik ve pratik bilgiler ile ilgili teknik notlar."
 ---

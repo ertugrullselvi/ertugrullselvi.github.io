@@ -1,65 +1,58 @@
 ---
-title: "Kodo: 3-DOF Masaüstü Robot Kol"
-
+title: "Kodo: Taşınabilir Robot Kol (3-DOF)"
 date: 2026-11-08
-summary: "Bipolar moda dönüştürülmüş 28BYJ-48 step motorlar, A4988 sürücüler ve özel 3D baskı mekanik şasi ile geliştirilen açık kaynak masaüstü manipülatör."
-weight: 1
+summary: "Kompakt, kapaklı gövdeye sahip ve aşamalı yazılım altyapısına açık modüler 3-DOF robotik kol projesi."
+tags: ["Kodo", "Robotik", "CAD", "Arduino", "ROS2", "Python"]
+categories: ["Projeler"]
 pinned: true
-hiddenInHomeList: false
-tags: ["Kodo", "Robotik", "C++", "SolidWorks", "Step-Motor", "Arduino"]
 ---
 
-{{< project-devlogs tag="Toygun" >}}
+## Gelişim Günlüğü (Devlogs)
 
+Projenin adım adım üretim ve geliştirme süreçlerini anlatan devlog yazıları:
 
-## 1. Sistem Özeti ve Amaç  
+- 📖 [**Devlog #01: Fikir, Tasarım ve İlk Montaj**](/devlog/Kodo-devlog-01/) 
+- ⌛ **Devlog #02: İlk Hareket ve İlk Yazılım** *(Yakında)*
 
-Toygun projesi, düşük maliyetli step motorlarla yüksek tekrarlanabilirliğe sahip bir masaüstü robot kol geliştirme ve ardından ROS 2 / MoveIt üzerinde ters kinematik (Inverse Kinematics) testleri yapma amacıyla başlatıldı.
+---
 
-## 2. Donanım ve Sistem Mimarisi (BOM)
+## Proje Genel Bakışı
 
-| Bileşen | Teknik Özellik |
+**Kodo**, masaüstü boyutta, tamamen taşınabilir ve modüler bir mimariyle geliştirilmiş **3-DOF (Serbestlik Dereceli)** bir robotik kol platformudur. Projenin temel amacı; sabit atölye bağımlılığını ortadan kaldırarak kompakt ve kapaklı tasarımı sayesinde istenilen her yerde robotik yazılım, kinematik ve yapay zeka algoritmaları üzerinde çalışmaya olanak tanımaktır.
+
+Hafif yapısı ve düşük maliyetli donanım bileşenleri ile Kodo; temel motor kontrolünden başlayıp ROS 2 ve Dijital İkiz entegrasyonlarına kadar uzanan geniş bir geliştirme sürecine sahiptir.
+
+---
+
+## Özet Teknik Özellikler (Quick Specs)
+
+| Bileşen | Açıklama / Teknik Özellik |
 |---|---|
-| Mikrodenetleyici | Arduino Nano (ATmega328P), ileride ROS 2 seri köprüsü |
-| Eyleyiciler (3 Eksen) | 3x 28BYJ-48 Step Motor (Bipolar modifikasyonlu) |
-| Motor Sürücüler | 3x A4988 Stepper Driver (Vref = 0.08V kalibrasyonlu) |
-| Güç Sistemi | 3S 18650 Li-ion Batarya Paketi + LM2596 Regülatör |
-| Mekanik Gövde | SolidWorks tasarımı, PLA+ (Ender 3 V3 SE baskı) |
+| **Kontrolcü** | Arduino Nano (ATmega328P) |
+| **Eyleyiciler (3 Eksen)** | 3 x 28BYJ-48 (Bipolar Modifiyeli) |
+| **Motor Sürücüsü** | 3 x A4988 Step Motor Driver |
+| **Regülatör** | Mini360 Voltaj Düşürücü Regülatör |
+| **Güç Kaynağı** | 3S Li-ion Güç Kaynağı (12.6V-2A) |
+| **Devre Elemanları** | 2 x Klemens, 3 x 100uF Kondansatör, dişi ve erkek headerlar |
+| **Mekanik Gövde** | PLA Pro |
 
-## 3. Kontrol Yazılımı Mimarisi
+---
 
-`src/main.cpp` (PlatformIO / AccelStepper)
+## Yazılım & Geliştirme Yol Haritası (Software Roadmap)
 
-```cpp
-#include <Arduino.h>
-#include <AccelStepper.h>
+Kodo projesi 8 ana aşamadan oluşan bir yazılım geliştirme yol haritasına sahiptir:
 
-// 3 Eksen Tanımlamaları (STEP, DIR)
-AccelStepper baseStepper(AccelStepper::DRIVER, 2, 5);
-AccelStepper shoulderStepper(AccelStepper::DRIVER, 3, 6);
-AccelStepper elbowStepper(AccelStepper::DRIVER, 4, 7);
+- [x] **1. Evre (Tasarım):** Robotun elektronik devresinin ve mekanik unsurlarının tasarımı.
+- [x] **2. Evre (Üretim):** Gerekli parçaların ve devrenin üretilip montajlanması.
+- [ ] **3. Evre (Temel Kontrol):** Motor kontrollerinin öğrenilmesi ve ilk kontrol yazılımının yazılması.
+- [ ] **4. Evre (Haberleşme & Arayüz):** Python tabanlı Seri (UART) haberleşme protokolünün kurulması ve masaüstü arayüz (GUI) yazılımı.
+- [ ] **5. Evre (İleri Kontrol & Kinematik):** 3-DOF İleri Kinematik (Forward Kinematics) ve Ters Kinematik (Inverse Kinematics) matematiksel modellerinin entegrasyonu.
+- [ ] **6. Evre (Dijital İkiz):** CAD modelinin seri port verileriyle eşzamanlı çalıştığı dijital ikiz (Digital Twin) entegrasyonu.
+- [ ] **7. Evre (ROS 2 & Simülasyon):** ROS 2 MoveIt ve Gazebo vb. ortamlara robot modelinin (URDF) aktarılması.
+- [ ] **8. Evre (Yapay Zeka & Otonomi):** Görüntü işleme ve yapay zeka algoritmaları ile otonom görev icrası.
 
-void setup() {
-  Serial.begin(115200);
-  baseStepper.setMaxSpeed(800);
-  baseStepper.setAcceleration(400);
+---
 
-  shoulderStepper.setMaxSpeed(600);
-  shoulderStepper.setAcceleration(300);
-  Serial.println("Toygun 3-DOF Kontrolcu Hazir.");
-}
+## Proje Kaynakları
 
-void loop() {
-  baseStepper.run();
-  shoulderStepper.run();
-}
-```
-
-## Kaynak Kodlar
-
-
-
-
-
-
-{{< github-card url="https://github.com/ertugrulselvi/toygun-robot-arm" >}}
+**YAKINDA...** *(GitHub repository bağlantıları eklenecek)*
