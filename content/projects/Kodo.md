@@ -11,7 +11,7 @@ pinned: true
 
 Projenin adım adım üretim ve geliştirme süreçlerini anlatan devlog yazıları:
 
-- 📖 [**Devlog #01: Fikir, Tasarım ve İlk Montaj**](/devlog/Kodo-devlog-01/) 
+- 📖 [**Devlog #01: Fikir, Tasarım ve İlk Montaj**]({{< relref "devlog/kodo-devlog-01.md" >}})
 - ⌛ **Devlog #02: İlk Hareket ve İlk Yazılım** *(Yakında)*
 
 ---

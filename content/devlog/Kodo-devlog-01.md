@@ -5,7 +5,7 @@ summary: "Kodo projesinin ortaya çıkışı, tasarım ve üretim süreçleri."
 tags: ["Kodo", "CAD", "Step-Motor", "Devlog", "Robotik"]
 ---
 
-{{< devlog-video title="Kodo Devlog #01: Fikir, Tasarım ve İlk Montaj" >}}
+{{< devlog-video id="vPleEh5sHBk" title="Kodo Devlog #01: Fikir, Tasarım ve İlk Montaj" >}}
 
 ---
 
